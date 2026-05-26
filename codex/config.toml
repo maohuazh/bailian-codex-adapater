@@ -1,0 +1,29 @@
+model = "qwen3.6-plus"
+model_catalog_json = '.\model-catalog.json'
+model_provider = "bailian_adapter"
+model_reasoning_effort = "high"
+
+[model_providers.bailian_adapter]
+base_url = "http://127.0.0.1:18667/v1"
+env_key = "OPENAI_API_KEY"
+name = "bailian_adapter"
+request_max_retries = 2
+requires_openai_auth = true
+stream_idle_timeout_ms = 300000
+stream_max_retries = 2
+wire_api = "responses"
+
+[model_providers.bailian_adapter.model_infos.glm-5]
+context_window = 256000
+max_output_tokens = 4096
+name = "GLM 5"
+
+[model_providers.bailian_adapter.model_infos.kimi-k2.5]
+context_window = 128000
+max_output_tokens = 4096
+name = "Kimi K2.5"
+
+[model_providers.bailian_adapter.model_infos.qwen3.6-plus]
+context_window = 128000
+max_output_tokens = 4096
+name = "Qwen 3.6 Plus"
